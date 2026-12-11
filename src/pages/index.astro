@@ -1,5 +1,21 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import venice1 from '../assets/photos/00010020.jpg';
+import venice2 from '../assets/photos/00010018.jpg';
+import venice3 from '../assets/photos/00010032.jpg';
+import prague1 from '../assets/photos/25530014.jpg';
+import prague2 from '../assets/photos/25530018.jpg';
+import cinqueTerre from '../assets/photos/IMG_4751.jpg';
+
+const photos = [
+  { src: venice1, alt: 'Venice Biennale, black and white film photograph', caption: 'Venice Biennale' },
+  { src: venice2, alt: 'Venice, black and white film photograph', caption: 'Venice' },
+  { src: venice3, alt: 'Weathered wall with a door and shuttered window, Venice, black and white film photograph', caption: 'Venice' },
+  { src: prague1, alt: 'Prague, black and white film photograph', caption: 'Prague' },
+  { src: prague2, alt: 'Prague Castle, black and white film photograph', caption: 'Prague' },
+  { src: cinqueTerre, alt: 'Sunset, Cinque Terre, Italian Ligurian coast', caption: 'Cinque Terre' },
+];
 ---
 
 <Base activePage="home">
@@ -38,11 +54,11 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <!-- Music -->
-  <section class="section">
+  <section class="section" id="music">
     <span class="section-label">Music</span>
     <p>
       I produce under the name mediumcoffee — mostly ambient, electronic,
-      and jazz-influenced. The set below is from the last few years.
+      and jazz-influenced. Here is some of it from the last few years.
     </p>
 
     <blockquote>
@@ -56,8 +72,10 @@ import Base from '../layouts/Base.astro';
         scrolling="no"
         frameborder="no"
         allow="autoplay"
+        loading="lazy"
+        title="buffer by mediumcoffee"
         style="border-radius: 2px;"
-        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/mediumcoffee/sets/buffer&color=%23c4a46b&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"
+        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/mediumcoffee/sets/buffer&color=%23b0500f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"
       ></iframe>
       <p style="margin-top: 0.75rem;">
         <a href="https://soundcloud.com/mediumcoffee" target="_blank" rel="noopener">
@@ -68,7 +86,7 @@ import Base from '../layouts/Base.astro';
     <div style="margin-top: 1.5rem;">
       <iframe
         style="border: 0; width: 100%; height: 120px; border-radius: 2px;"
-        src="https://bandcamp.com/EmbeddedPlayer/track=1665898869/size=large/bgcol=ffffff/linkcol=c4a46b/tracklist=false/artwork=small/transparent=true/"
+        src="https://bandcamp.com/EmbeddedPlayer/track=1665898869/size=large/bgcol=ffffff/linkcol=b0500f/tracklist=false/artwork=small/transparent=true/"
         seamless
         title="Alhaiya Bilawal by mediumcoffee"
         loading="lazy"
@@ -89,45 +107,18 @@ import Base from '../layouts/Base.astro';
     <p>
       Photography is something I keep coming back to.  A handful of frames below.
     </p>
-    <div class="photo-wrapper">
-      <img
-        src="/images/00010020.jpg"
-        alt="Venice Biennale, black and white film photograph"
-        loading="lazy"
-      />
-      <p class="photo-caption">Venice Biennale</p>
-    </div>
-    <div class="photo-wrapper">
-      <img
-        src="/images/00010018.jpg"
-        alt="Venice, black and white film photograph"
-        loading="lazy"
-      />
-      <p class="photo-caption">Venice</p>
-    </div>
-    <div class="photo-wrapper">
-      <img
-        src="/images/25530014.jpg"
-        alt="Prague, black and white film photograph"
-        loading="lazy"
-      />
-      <p class="photo-caption">Prague</p>
-    </div>
-    <div class="photo-wrapper">
-      <img
-        src="/images/25530018.jpg"
-        alt="Prague Castle, black and white film photograph"
-        loading="lazy"
-      />
-      <p class="photo-caption">Prague</p>
-    </div>
-    <div class="photo-wrapper">
-      <img
-        src="/images/IMG_4751.jpg"
-        alt="Sunset, Cinque Terre, Italian Ligurian coast"
-        loading="lazy"
-      />
-      <p class="photo-caption">Cinque Terre</p>
+    <div class="photo-grid">
+      {photos.map((photo) => (
+        <figure class="photo-wrapper">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[640, 960, 1400]}
+            sizes="(max-width: 600px) 100vw, 340px"
+          />
+          <figcaption class="photo-caption">{photo.caption}</figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 
